@@ -1,0 +1,231 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "averta cy w10";
+}
+
+html,body{
+    width: 100%;
+    height: 100%;
+}
+
+section{
+    height: 100%;
+    width: 100% ;
+    position: relative;
+} 
+
+nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 50px;
+}
+
+.part2{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+nav h1{
+    font-size: 25px;
+    font-weight: 700;
+    display: flex;
+    /* align-items: center; */
+    gap: 10px;
+}
+
+nav button{
+    padding: 5px 15px;
+    font-size: 16px;
+    border: 1.5px solid black;
+    border-radius: 10px;
+    font-weight: 500;
+    background-color: transparent;
+}
+
+nav h1 i{
+    rotate: 10deg;
+    display: inline-block;
+    font-size: 30px;
+}
+
+.center{
+    height: 100%;
+    width: 100%;
+    /* background-color: green; */
+    display: flex;
+    padding:  60px 120px;
+
+}
+
+
+.center-part1{
+    /* background-color: rgb(35, 117, 184); */
+    height: 90%;
+    width: 50%;
+    
+}
+
+
+
+.center-part1 h1{
+    font-size: 50px;
+    line-height: 1;
+    margin-top: 50px;
+}
+
+.center-part1 p{
+    font-size: 23px;
+    width: 90%;
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+.center-part1 button{
+    background-color: rgb(0, 0, 0);
+    color: aliceblue;
+    border-radius: 10px;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: 500;
+    border: none;
+}
+ 
+
+
+.center-part2{
+    /* background-color: rgb(25, 185, 75); */
+    height: 90%;
+    width: 50%;
+    position: relative;
+ 
+}
+
+.center-part2 img{
+    position: absolute;
+    left: 65px;
+    top: 65px;
+    height: 80%;
+    width: 80%;
+}
+
+.section1bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 120px;
+    /* position: relative; */
+    margin-bottom: 50px; /* Add space between this section and the next */
+}
+
+.section1bottom img{
+    height: 10%;
+    width: 10%;
+    /* border: 5px solid saddlebrown; */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Ensure proper spacing between sections */
+.section1bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 120px;
+    margin-top: 50px; /* Add space above the logos */
+    margin-bottom: 50px; /* Add space below the logos */
+}
+
+.services {
+    padding: 60px 120px;
+    text-align: center;
+    background-color: #f4f4f4; /* Add background for visibility */
+    margin-top: 50px; /* Space between logos and services section */
+}
+
+.services h3 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #60b246; /* Similar color to the image reference */
+    background-color: #dff7c0;
+    padding: 10px 20px;
+    display: inline-block;
+    border-radius: 10px;
+}
+
+.services p {
+    font-size: 18px;
+    color: #555; /* Adjust the color for readability */
+}
+
+/* Center-align the services container */
+.services-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* Ensure proper spacing between sections */
+.section1bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 120px;
+    margin-top: 50px; /* Add space above the logos */
+    margin-bottom: 50px; /* Add space below the logos */
+}
+
+.services {
+    padding: 60px 120px;
+    text-align: center;
+    background-color: #f4f4f4; /* Add background for visibility */
+    margin-top: 50px; /* Space between logos and services section */
+}
+
+.services h3 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #60b246; /* Similar color to the image reference */
+    background-color: #dff7c0;
+    padding: 10px 20px;
+    display: inline-block;
+    border-radius: 10px;
+}
+
+.services p {
+    font-size: 18px;
+    color: #555; /* Adjust the color for readability */
+}
+
+/* Center-align the services container */
+.services-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+
+
+
+
+
+
+
+
