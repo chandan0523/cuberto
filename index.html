@@ -1,177 +1,290 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
+
+    <!-- Mobile responsive viewport -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
 
-    <!-- sheryjs css  -->
-    <link rel="stylesheet" href="https://unpkg.com/sheryjs/dist/Shery.css" /> <!-- Recommended -->
+    <title>Cuberto | Creative Design</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+    <!-- Shery.js CSS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/sheryjs/dist/Shery.css">
 
+    <!-- Remix icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css">
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
-
-    <!-- <link rel="icon" href="path/to/your/favicon.ico" /> -->
-
-
 </head>
 
 <body>
+
     <div id="main">
-        <div id="home">
-            <div id="nav">
-                <img class="magnet"
-                    src="https://searchvectorlogo.com/wp-content/uploads/2020/12/cuberto-logo-vector.png" alt="">
+
+        <!-- Home section -->
+        <section id="home">
+
+            <!-- Navigation -->
+            <nav id="nav">
+
+                <a href="#home" class="magnet logo">
+                    cuberto
+                </a>
 
                 <div id="right">
-                    <a class="magnet">Our show</a>
-                    <a class="magnet">Menu</a>
-                    <i class="ri-menu-line magnet"></i>
+                    <a class="magnet show-link" href="#featured">
+                        Our show
+                    </a>
+
+                    <button id="menuBtn"
+                        class="magnet"
+                        aria-label="Toggle menu"
+                        aria-expanded="false">
+
+                        <span>Menu</span>
+                        <i class="ri-menu-line"></i>
+                    </button>
                 </div>
 
+                <!-- Dropdown navigation -->
+                <div id="menuPanel" hidden>
+                    <a href="#home">Home</a>
+                    <a href="#featured">Projects</a>
+                    <a href="#dev">Resources</a>
+                </div>
 
-            </div>
+            </nav>
 
+            <!-- Hero section -->
             <div id="homemain">
+
                 <h3>We make it happen</h3>
+
                 <div class="headings">
                     <h1 class="hvr">Websites</h1>
                     <h1 class="hvr">Apps</h1>
                     <h1 class="hvr">Branding</h1>
                 </div>
+
             </div>
+
+            <!-- Introduction -->
             <div id="homelast">
-                <p>App branding webpages build a strong identity and user trust by showcasing features create an
-                    engaging experience that differentiates the app in a competitive market. Effective branding boosts
-                    visibility and user retention.</p>
+                <p>
+                    App branding webpages build a strong identity
+                    and user trust by showcasing features and creating
+                    an engaging experience that differentiates the app
+                    in a competitive market.
+                </p>
             </div>
 
-            <div id="featured">
-                <div class="fheading">
-                    <h1>featured</h1>
-                    <h1>projects</h1>
-                </div>
+        </section>
 
+        <!-- Featured projects -->
+        <section id="featured">
 
-
-                <div id="fimages">
-                    <div id="fleft">
-                        <div class="fleftelm">
-                            <h3>Riyadh</h3>
-                            <h1>official website of riyadh, saudi arabia's capital.</h1>
-                            <h4>design, development, product</h4>
-                        </div>
-                        <div class="fleftelm">
-                            <h3>Riyadh</h3>
-                            <h1>official website of riyadh, saudi arabia's capital.</h1>
-                            <h4>design, development, product</h4>
-                        </div>
-                        <div class="fleftelm">
-                            <h3>Riyadh</h3>
-                            <h1>official website of riyadh, saudi arabia's capital.</h1>
-                            <h4>design, development, product</h4>
-                        </div>
-                        <div class="fleftelm last">
-                            <h3>Riyadh</h3>
-                            <h1>official website of riyadh, saudi arabia's capital.</h1>
-                            <h4>design, development, product</h4>
-                        </div>
-
-
-
-
-                    </div>
-                    <div id="fright">
-                        <div class="images">
-                            <img src="https://images.unsplash.com/photo-1519408469771-2586093c3f14?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Z3JhcGhpYyUyMGRlc2lnbnxlbnwwfHwwfHx8MA%3D%3D"
-                                alt="">
-                            <img src="https://images.unsplash.com/photo-1697292859724-0d2501966448?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzB8fGRlc2lnbiUyMGFwcCUyMHdlYnNpdGVzfGVufDB8fDB8fHww"
-                                alt="">
-                            <img src="https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjB8fHdlYnBhZ2VzJTIwZGVzaWdufGVufDB8fDB8fHww"
-                                alt="">
-                            <img src="https://images.unsplash.com/photo-1534670007418-fbb7f6cf32c3?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHN5c3RlbSUyMGRlc2lnbnxlbnwwfHwwfHx8MA%3D%3D"
-                                alt="">
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="btndiv">
-                    <button class="magnet">view all products</button>
-                </div>
+            <div class="fheading">
+                <h1>featured</h1>
+                <h1>projects</h1>
             </div>
-        </div>
 
+            <div id="fimages">
 
-        <div id="dev">
+                <!-- Left side: project information -->
+                <div id="fleft">
+
+                    <!-- Project 1 -->
+                    <article class="fleftelm">
+
+                        <h3>Riyadh</h3>
+
+                        <h2>
+                            Official website of Riyadh,
+                            Saudi Arabia's capital.
+                        </h2>
+
+                        <h4>design, development, product</h4>
+
+                        <!-- Image for mobile devices -->
+                        <img class="mobile-image"
+                            src="images/project1.jpg"
+                            alt="Riyadh website project">
+
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="fleftelm">
+
+                        <h3>Digital Studio</h3>
+
+                        <h2>
+                            Creative digital experiences
+                            for modern businesses.
+                        </h2>
+
+                        <h4>branding, design, development</h4>
+
+                        <img class="mobile-image"
+                            src="images/project2.jpg"
+                            alt="Digital studio project">
+
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="fleftelm">
+
+                        <h3>Creative Design</h3>
+
+                        <h2>
+                            Building beautiful and
+                            user-friendly websites.
+                        </h2>
+
+                        <h4>website, UI/UX, development</h4>
+
+                        <img class="mobile-image"
+                            src="images/project3.jpg"
+                            alt="Creative design project">
+
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="fleftelm last">
+
+                        <h3>Brand Identity</h3>
+
+                        <h2>
+                            Creating unique identities
+                            for digital products.
+                        </h2>
+
+                        <h4>branding, strategy, product</h4>
+
+                        <img class="mobile-image"
+                            src="images/project4.jpg"
+                            alt="Brand identity project">
+
+                    </article>
+
+                </div>
+
+                <!-- Featured project images -->
+                <div id="fright">
+                    <div class="images">
+
+                        <!-- Images used by Shery.js -->
+                        <img src="images/project1.jpg" alt="Project 1">
+                        <img src="images/project2.jpg" alt="Project 2">
+                        <img src="images/project3.jpg" alt="Project 3">
+                        <img src="images/project4.jpg" alt="Project 4">
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="btndiv">
+                <a class="magnet action-btn" href="#dev">
+                    View more
+                </a>
+            </div>
+
+        </section>
+
+        <!-- Development resources -->
+        <section id="dev">
+
             <h1>Development and design resources</h1>
-            <p>Development and design resources encompass tools, frameworks, and guidelines that aid in creating
-                software and user interfaces. They streamline workflows, enhance collaboration, and improve the overall
-                quality of products.
+
+            <p>
+                Development and design resources encompass tools,
+                frameworks, and guidelines that aid in creating
+                software and user interfaces.
             </p>
-        </div>
 
+        </section>
 
-        <div id="slides">
-            <div class="slide">
+        <!-- Course cards -->
+        <section id="slides">
+
+            <!-- Card 1 -->
+            <article class="slide">
+
                 <div class="img">
-                    <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d2ViJTIwZGVzaWdufGVufDB8fDB8fHww"
-                        alt="">
+                    <img src="images/course1.jpg"
+                        alt="Website design course"
+                        loading="lazy">
                 </div>
+
                 <div class="tag">Design Course</div>
-                <h3>How to Make Epic website // Frontent development</h3>
-            </div>
 
+                <h3>How to make epic websites</h3>
 
-            <div class="slide">
+            </article>
+
+            <!-- Card 2 -->
+            <article class="slide">
+
                 <div class="img">
-                    <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8d2ViJTIwZGVzaWdufGVufDB8fDB8fHww"
-                        alt="">
+                    <img src="images/course2.jpg"
+                        alt="Frontend development course"
+                        loading="lazy">
                 </div>
-                <div class="tag">Design Course</div>
-                <h3>How to Make Epic website // Frontent development</h3>
-            </div>
 
+                <div class="tag">Development Course</div>
 
-            <div class="slide">
+                <h3>Learn modern frontend development</h3>
+
+            </article>
+
+            <!-- Card 3 -->
+            <article class="slide">
+
                 <div class="img">
-                    <img src="https://images.unsplash.com/photo-1691435828932-911a7801adfb?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8d2ViJTIwZGVzaWdufGVufDB8fDB8fHww"
-                        alt="">
+                    <img src="images/course3.jpg"
+                        alt="Creative design course"
+                        loading="lazy">
                 </div>
-                <div class="tag">Design Course</div>
-                <h3>How to Make Epic website // Frontent development</h3>
-            </div>
 
+                <div class="tag">Creative Course</div>
+
+                <h3>Build creative digital experiences</h3>
+
+            </article>
+
+        </section>
+
+        <div class="btndiv bottom-btn">
+            <a class="magnet action-btn" href="#home">
+                Back to top
+            </a>
         </div>
-
-
-        <div class="btndiv">
-            <button class="magnet">view all products</button>
-        </div>
-
 
     </div>
 
-    <!--  Gsap is needed for Basic Effects -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<!-- GSAP animation library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
-    <!-- Scroll Trigger is needed for Scroll Effects -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<!-- ScrollTrigger plugin -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
-    <!-- Three.js is needed for 3d Effects -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.155.0/three.min.js"></script>
- 
-    <!-- ControlKit is needed for Debug Panel -->
-    <!-- <script src="https://cdn.jsdelivr.net/gh/automat/controlkit.js@master/bin/controlKit.min.js"></script> --> -->
+<!-- Three.js for WebGL effects -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.155.0/three.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/gh/automat/controlkit.js@master/bin/controlKit.min.js"></script>
+<!-- ControlKit -->
+<script src="https://cdn.jsdelivr.net/gh/automat/controlkit.js@master/bin/controlKit.min.js"></script>
 
+<!-- Shery.js library -->
+<script src="https://unpkg.com/sheryjs/dist/Shery.js"></script>
 
-    <script type="text/javascript" src="https://unpkg.com/sheryjs/dist/Shery.js"></script> <!-- Recommended -->
+<!-- Custom JavaScript always at last -->
+<script src="script.js"></script>
 
-    <script src="script.js"></script>
 </body>
 
 </html>

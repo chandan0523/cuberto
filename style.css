@@ -1,276 +1,563 @@
-*{
+
+/* =========================
+   1. Global styles
+========================= */
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "averta cy w10";
+    font-family: "averta cy w10", Arial, sans-serif;
 }
 
-
-html,body{
-    width: 100%;
-    height: 100%;
+html {
+    scroll-behavior: smooth;
 }
 
-#main{
+html,
+body {
     width: 100%;
-    background-color:  rgb(255, 255, 255);
+    min-height: 100%;
 }
 
-#home{
-    width: 100%;
-    min-width: 100vh;
-    /* border: 2px solid rgb(255, 34, 9); */
+body {
+    overflow-x: hidden;
+    background-color: white;
+    color: black;
 }
 
-#nav{
+*::selection {
+    color: white;
+    background-color: black;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#main {
     width: 100%;
-    padding: 30px 50px;
+    background-color: white;
+}
+
+/* =========================
+   2. Navigation
+========================= */
+
+#home {
+    width: 100%;
+    min-height: 100vh;
+}
+
+#nav {
+    position: relative;
+    width: 100%;
+    padding: 30px 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-#nav img{
-    width: 100px;
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -2px;
 }
 
-#nav a {
-    text-decoration: none;
-    font-weight: 500;
-    color: black ;
-    font-size: 2vw;
-    letter-spacing: 0;
-}
-
-#nav #right{
+#nav #right {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 25px;
 }
 
-#nav i {
-    margin-top: 5px;
-    font-size: 25px;
-    /* font-weight: 400; */
+#nav a,
+#menuBtn {
+    font-weight: 500;
 }
 
-#home #homemain{
-    width: 100%;
-    padding: 15vw 5vw;
-    /* background: #c35d5d; */
-    /* border: 2px solid darkblue; */
-}
-
-#homemain h1{
-    font-weight: 400;
-    font-size: 2vw;
-    /* border: 2px solid khaki; */
-}
-
-.headings{
+#menuBtn {
     display: flex;
-    gap: 28px;
-    /* border: 2px solid black; */
+    align-items: center;
+    gap: 10px;
+    border: none;
+    background: transparent;
 }
 
-#homemain .headings h1{
-    font-size: 8vw;
-    font-weight: 100;
-    letter-spacing: 1px;
-    line-height: 1;
+#menuBtn i {
+    font-size: 25px;
+}
+
+/* Dropdown menu */
+
+#menuPanel {
+    position: absolute;
+    top: 85%;
+    right: 5%;
+    z-index: 100;
+    width: 200px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 10px 30px #00000015;
+}
+
+#menuPanel a {
+    display: block;
+    padding: 12px;
+}
+
+#menuPanel a:hover {
+    background-color: #f4f4f4;
+}
+
+/* =========================
+   3. Hero section
+========================= */
+
+#homemain {
+    width: 100%;
+    padding: 14vw 5%;
+}
+
+#homemain h3 {
+    font-size: clamp(16px, 2vw, 28px);
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.headings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2vw;
+}
+
+#homemain .headings h1 {
+    font-size: clamp(45px, 8vw, 140px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    line-height: 1.1;
     color: transparent;
-    -webkit-text-stroke: 1px rgb(4, 0, 255);
-
+    -webkit-text-stroke: 1px black;
+    cursor: default;
+    transition: color 0.3s ease;
 }
 
+#homemain .headings h1:hover {
+    color: black;
+}
 
-#homelast p{
-    font-size: 1.8vw;
+#homelast {
+    padding: 3vw 8% 8vw;
+}
+
+#homelast p {
+    max-width: 750px;
+    font-size: clamp(16px, 1.8vw, 25px);
+    line-height: 1.6;
     font-weight: 400;
-    letter-spacing: 0vw;
-    outline-color: black;
 }
 
-#homelast{
-    padding: 5vw 8vw;
-    /* border: 2px solid red; */
+/* =========================
+   4. Featured projects
+========================= */
+
+#featured {
+    padding: 8vw 12%;
 }
 
-*::selection{
-    color: aliceblue;
-    background-color: black;
-}
-
-#featured{
-padding: 10vw 15vw;
- 
-}
-
-.fheading> h1{
+.fheading h1 {
+    font-size: clamp(40px, 5vw, 80px);
+    font-weight: 400;
     line-height: 1;
-    font-size: 4vw;
-    font-weight: 400;
 }
 
-.fheading>h1:nth-child(2){
+.fheading h1:nth-child(2) {
     color: transparent;
     -webkit-text-stroke: 1px black;
 }
 
-#fimages{
+/* Desktop project layout */
+
+#fimages {
     width: 100%;
-    /* padding: 0vw 15vw; */
-    /* border: 2px solid green; */
     margin-top: 5vw;
-    height: 100vh;
     display: flex;
+    align-items: flex-start;
     justify-content: space-between;
+    gap: 5%;
 }
 
-#fleft{
+/* Left side scrollable project information */
+
+#fleft {
     width: 45%;
-    height: inherit;
-    /* border: 2px solid rgb(33, 0, 249); */
-    overflow: hidden;
 }
 
-
-
-
-#fright{
-    width: 45%;
-    height: inherit;
-    /* border: 2px solid rgb(51, 0, 255); */
-    align-items: center;
-    justify-content: flex-end;
-    display: flex;
-    /* position: relative; */
-}
-
-#fright .images{
-    /* position: absolute; */
-    width: 90%;
-    height: 90%;
-    /* background-color: rgb(24, 135, 135); */
-}
-
-.fleftelm{
+.fleftelm {
     width: 100%;
-    height: inherit;
-    /* background-color: rgb(30, 222, 133); */
-    /* border: 5px solid black; */
-    /* display: flex;
-    justify-content: center;
-    flex-direction: column; */
-
+    min-height: 85vh;
     display: flex;
     justify-content: center;
     flex-direction: column;
+    gap: 20px;
 }
 
-.fleftelem h1{
-    font-size: 2.5vw;
-    line-height: 1;
+.fleftelm h3 {
+    font-size: clamp(18px, 2vw, 28px);
+    font-weight: 400;
+}
+
+.fleftelm h2 {
+    font-size: clamp(25px, 3vw, 48px);
     font-weight: 500;
-    text-transform: capitalize;
-    margin: 3vw 0;
+    line-height: 1.2;
 }
 
-.fleftelem h4{
-    opacity: 0.7;;
+.fleftelm h4 {
+    font-size: 15px;
+    font-weight: 400;
+    color: #666;
 }
 
-.fleftelem h3{
-     font-size: 2vw;
-     font-weight: 400;
-}
+/* Right side sticky image section */
+#fright {
+    position: sticky;
+    top: 7.5vh;
+    width: 50%;
+    height: 85vh;
 
-.btndiv{
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+/* Shery.js image container */
+#fright .images {
+    position: relative;
 
-.btndiv button{
-    padding: 1vw 2vw;
-    border-radius: 100px;
-    border: 2px solid rgb(59, 50, 50);
-    background-color: white;
-    font-size: 1vw;
-    font-weight: 700;
-    letter-spacing: -0.5px;
+    width: 75%;      /* Image width */
+    height: 100%;    /* Image height */
 
+    overflow: hidden;
+    border-radius: 15px;
+    background-color: #eeeeee;
 }
 
-
-#dev{
+/* Images inside the container */
+#fright .images img {
     width: 100%;
-    padding: 5vw 15vw;
-    /* border: 5px solid red; */
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 768px) {
+
+    /* Disable WebGL section on mobile */
+    #fright {
+        display: none;
+    }
+
+    /* Show normal project images */
+    .mobile-image {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 12px;
+    }
 }
 
 
-#dev h1{
-    font-size: 3.5vw;
-    font-weight: 400;
-    width: 60%;
-    line-height: 1;
-    /* text-transform: capitalize; */
+
+/* Mobile images are hidden on desktop */
+
+.mobile-image {
+    display: none;
 }
 
-#dev p{
-    font-size: 1.5vw;
-    margin-top: 3vw;
-    letter-spacing: -0.5px;
-    width: 60%;
-}
+/* =========================
+   5. Buttons
+========================= */
 
-#slides{
-    padding: 3vw 10vw;
+.btndiv {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    justify-content: center;
+    margin-top: 50px;
 }
 
-.slide{
-    width: 30%;
-     
+.action-btn {
+    display: inline-block;
+    padding: 15px 30px;
+    border: 1px solid black;
+    border-radius: 100px;
+    background-color: white;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
 }
 
-.slide .img{
+.action-btn:hover {
+    background-color: black;
+    color: white;
+}
+
+.bottom-btn {
+    padding-bottom: 70px;
+}
+
+/* =========================
+   6. Development resources
+========================= */
+
+#dev {
     width: 100%;
-    height: 270px;
-    /* background-color: rgb(155, 10, 155); */
+    padding: 5vw 12%;
 }
 
-.slide .tag{
+#dev h1 {
+    max-width: 650px;
+    font-size: clamp(30px, 4vw, 65px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+#dev p {
+    max-width: 650px;
+    font-size: clamp(16px, 1.5vw, 22px);
+    margin-top: 25px;
+    line-height: 1.6;
+}
+
+/* =========================
+   7. Course cards
+========================= */
+
+#slides {
+    padding: 4vw 8%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.slide {
+    width: 100%;
+    min-width: 0;
+}
+
+.slide .img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #eee;
+}
+
+.slide .img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.slide:hover .img img {
+    transform: scale(1.06);
+}
+
+.slide .tag {
     width: fit-content;
     border-radius: 100px;
-    padding: 10px 22px;
-    background-color: aliceblue;
+    padding: 10px 18px;
+    background-color: #f1f1f1;
     margin: 20px 0;
+    font-size: 13px;
 }
 
-.slide .img img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    overflow: hidden;
-    border-radius: 10px;
-}
-
-.slide h3{
-    font-size: 1.4vw;
+.slide h3 {
+    font-size: clamp(18px, 1.5vw, 25px);
     font-weight: 400;
-    letter-spacing: -0.5px;
+    line-height: 1.4;
 }
 
-#homemain .headings h1:hover {
-    color: #000000a3;
+/* =========================
+   8. Tablet responsiveness
+========================= */
+
+@media (max-width: 1024px) {
+
+    #featured {
+        padding: 8vw 6%;
+    }
+
+    #dev {
+        padding: 6vw;
+    }
+
+    #slides {
+        padding: 5vw 6%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #homemain {
+        padding: 18vw 5%;
+    }
 }
 
-#fright .images img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+/* =========================
+   9. Mobile responsiveness
+========================= */
+
+@media (max-width: 768px) {
+
+    #home {
+        min-height: auto;
+    }
+
+    #nav {
+        padding: 20px 5%;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    #nav #right {
+        gap: 15px;
+    }
+
+    .show-link {
+        display: none;
+    }
+
+    #homemain {
+        padding: 90px 6% 60px;
+    }
+
+    .headings {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #homemain .headings h1 {
+        font-size: clamp(45px, 12vw, 85px);
+    }
+
+    #homelast {
+        padding: 20px 6% 60px;
+    }
+
+    #featured {
+        padding: 50px 6%;
+    }
+
+    #fimages {
+        display: block;
+        margin-top: 40px;
+    }
+
+    #fleft {
+        width: 100%;
+    }
+
+    /* Disable desktop sticky images on mobile */
+
+    #fright {
+        display: none;
+    }
+
+    .fleftelm {
+        min-height: auto;
+        gap: 15px;
+        margin-bottom: 60px;
+    }
+
+    .fleftelm h2 {
+        font-size: 28px;
+    }
+
+    /* Display image below each project */
+
+    .mobile-image {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-top: 10px;
+        background-color: #eee;
+    }
+
+    #dev {
+        padding: 40px 6%;
+    }
+
+    #slides {
+        padding: 20px 6%;
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .btndiv {
+        margin-top: 25px;
+    }
+}
+
+/* =========================
+   10. Reduced motion support
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* Prevent mouse follower from blocking hover events */
+.mousefollower {
+    pointer-events: none !important;
+    z-index: 9999 !important;
+}
+
+/* Magnetic elements */
+.magnet {
+    cursor: pointer;
+}
+
+/* Video hover headings */
+.hvr {
+    cursor: pointer;
+}
+
+/* Hide custom cursor on touch devices */
+@media (hover: none), (pointer: coarse) {
+    .mousefollower {
+        display: none !important;
+    }
 }

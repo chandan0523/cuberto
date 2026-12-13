@@ -1,53 +1,223 @@
-Shery.mouseFollower();
-Shery.makeMagnet(".magnet");
-Shery.hoverWithMediaCircle(".hvr", {
-  videos: ["./3.mp4", "./0.mp4", "./2.mp4"],
-});
+// Wait until HTML and images are loaded
+window.addEventListener("load", function () {
 
-gsap.to(".fleftelm", {
-  scrollTrigger: {
-    trigger: "#fimages",
-    pin: true,
-    start: "top top",
-    end: "bottom bottom",
-    endTrigger: ".last",
-    scrub: 1,
-  },
-  y: "-300%",
-  ease: Power1,
-});
+    // Select project sections and images
+    const sections = document.querySelectorAll(".fleftelm");
+    const images = document.querySelectorAll(".images img");
 
-let sections = document.querySelectorAll(".fleftelm");
-Shery.imageEffect(".images", {
-  style: 4,
-  // debug: true,
-    // config:
-    //   { "uColor": { "value": false }, "uSpeed": { "value": 2.17, "range": [0.1, 1], "rangep": [1, 10] }, "uAmplitude": { "value": 1.98, "range": [0, 5] }, "uFrequency": { "value": 5.04, "range": [0, 10] }, "geoVertex": { "range": [1, 64], "value": 35.63 }, "zindex": { "value": -9996999, "range": [-9999999, 9999999] }, "aspect": { "value": 0.6521880035168142 }, "ignoreShapeAspect": { "value": true }, "shapePosition": { "value": { "x": 0, "y": 0 } }, "shapeScale": { "value": { "x": 0.5, "y": 0.5 } }, "shapeEdgeSoftness": { "value": 0, "range": [0, 0.5] }, "shapeRadius": { "value": 0, "range": [0, 2] }, "currentScroll": { "value": 4 }, "scrollLerp": { "value": 0.07 }, "gooey": { "value": false }, "infiniteGooey": { "value": false }, "growSize": { "value": 4, "range": [1, 15] }, "durationOut": { "value": 1, "range": [0.1, 5] }, "durationIn": { "value": 1.5, "range": [0.1, 5] }, "displaceAmount": { "value": 0.5 }, "masker": { "value": false }, "maskVal": { "value": 1, "range": [1, 5] }, "scrollType": { "value": 0 }, "noEffectGooey": { "value": true }, "onMouse": { "value": 1 }, "noise_speed": { "value": 0.2, "range": [0, 10] }, "metaball": { "value": 0.2, "range": [0, 2] }, "discard_threshold": { "value": 0.5, "range": [0, 1] }, "antialias_threshold": { "value": 0.002, "range": [0, 0.1] }, "noise_height": { "value": 0.5, "range": [0, 2] }, "noise_scale": { "value": 10, "range": [0, 100] } },
+    // Check desktop screen size
+    const isDesktop = window.innerWidth > 768;
+
+    // Check whether animation libraries are loaded
+    if (
+        typeof Shery === "undefined" ||
+        typeof gsap === "undefined" ||
+        typeof ScrollTrigger === "undefined"
+    ) {
+        console.warn("Animation libraries are unavailable");
+        return;
+    }
+
+    // Register GSAP ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // =====================================
+    // 1. Navigation menu
+    // =====================================
+
+    const menuBtn = document.querySelector("#menuBtn");
+    const menuPanel = document.querySelector("#menuPanel");
+
+    if (menuBtn && menuPanel) {
+
+        menuBtn.addEventListener("click", function () {
+
+            menuPanel.hidden = !menuPanel.hidden;
+
+            menuBtn.setAttribute(
+                "aria-expanded",
+                String(!menuPanel.hidden)
+            );
+        });
+
+        // Close menu after selecting a link
+        menuPanel.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+                menuPanel.hidden = true;
+                menuBtn.setAttribute("aria-expanded", "false");
+            });
+        });
+    }
+
+    // =====================================
+    // 2. Disable heavy effects on mobile
+    // =====================================
+
+    if (!isDesktop) {
+        return;
+    }
+
+// Prevent duplicate initialization
+let mouseInitialized = false;
+
+// Initialize mouse effects
+function initMouseEffects() {
+
+    // Disable mouse effects on touch devices
+    const isDesktop = window.matchMedia(
+        "(min-width: 769px) and (pointer: fine) and (hover: hover)"
+    ).matches;
+
+    if (!isDesktop || mouseInitialized) {
+        return;
+    }
+
+    // Wait if animation libraries are not ready
+    if (
+        typeof Shery === "undefined" ||
+        typeof gsap === "undefined"
+    ) {
+        return;
+    }
+
+    mouseInitialized = true;
+
+    // Mouse follower effect
+    try {
+        Shery.mouseFollower();
+    } catch (error) {
+        console.warn("Mouse follower error:", error);
+    }
+
+    // Magnetic effect
+    try {
+        Shery.makeMagnet(".magnet");
+    } catch (error) {
+        console.warn("Magnet error:", error);
+    }
+
+    // Video hover effect
+    try {
+        Shery.hoverWithMediaCircle(".hvr", {
+            videos: [
+                "./3.mp4",
+                "./0.mp4",
+                "./2.mp4"
+            ]
+        });
+    } catch (error) {
+        console.warn("Video hover error:", error);
+    }
+}
 
 
+// Enable continuous video loop
+function enableVideoLoop() {
 
-  slideStyle: (setScroll) => {
-    sections.forEach(function (section, index) {
-      ScrollTrigger.create({
-        trigger: section,
-        start: "top top",
-        scrub: 1,
-        onUpdate: function (prog) {
-          setScroll(prog.progress + index);
-        },
-      });
+    document.querySelectorAll("video").forEach(function (video) {
+
+        video.loop = true;        // Repeat video continuously
+        video.muted = true;       // Allow autoplay without sound
+        video.playsInline = true; // Prevent fullscreen on mobile
+
     });
-  },
+}
+
+// Apply loop to existing videos
+enableVideoLoop();
+
+// Detect new videos dynamically created by Shery.js
+const videoObserver = new MutationObserver(enableVideoLoop);
+
+// Watch for newly added video elements
+videoObserver.observe(document.body, {
+    childList: true,
+    subtree: true
 });
 
+// Initialize when HTML is ready
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded", initMouseEffects
+    );
+} else {
+    initMouseEffects();
+}
 
+// Second attempt after all resources are loaded
+window.addEventListener("load", initMouseEffects);
 
+// Check again when screen size changes
+window.addEventListener("resize", initMouseEffects);
+    // =====================================
+    // 5. Validate project images
+    // =====================================
 
+    const allImagesLoaded = Array.from(images).every(function (img) {
 
+        return img.complete &&
+               img.naturalWidth > 0 &&
+               img.naturalHeight > 0;
+    });
 
+    // Stop WebGL effect if any image is broken
+    if (!images.length || !allImagesLoaded) {
 
+        console.warn("Check your project image paths");
 
+        return;
+    }
 
+    // =====================================
+    // 6. Shery.js Multiple Image Scroll
+    // =====================================
 
-// awesome
-// bhai
+    try {
+
+        Shery.imageEffect(".images", {
+
+            // Required wave/distortion effect
+            style: 4,
+
+            // Custom GSAP scroll behavior
+            slideStyle: function (setScroll) {
+
+                ScrollTrigger.create({
+
+                    // Featured project text container
+                    trigger: "#fleft",
+
+                    // Start from first project
+                    start: "top center",
+
+                    // Finish at the beginning of last project
+                    endTrigger: ".fleftelm.last",
+                    end: "top center",
+
+                    // Smooth scroll synchronization
+                    scrub: 1,
+
+                    // Update image according to scroll progress
+                    onUpdate: function (self) {
+
+                        const lastIndex = images.length - 1;
+
+                        const progress = self.progress * lastIndex;
+
+                        // Send scroll position to Shery.js
+                        setScroll(progress);
+                    }
+                });
+            }
+        });
+
+    } catch (error) {
+
+        console.warn("Shery image effect failed:", error);
+    }
+
+    // Recalculate scroll positions
+    ScrollTrigger.refresh();
+
+});
